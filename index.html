@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charming Patel | B.Tech CSE Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#hero" class="logo" aria-label="Charming Patel Home">
+        <span class="logo-accent">Charming</span>Patel
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button
+          type="button"
+          id="menuToggle"
+          class="hamburger"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="container hero-inner">
+        <p class="hero-badge">B.Tech CSE · Bennett University</p>
+        <h1 class="hero-title">Engineering Reliable Software for Modern Web &amp; Systems</h1>
+        <p class="hero-subtitle">
+          I'm Charming Patel, a Computer Science undergraduate focused on building fast, scalable full-stack applications and clean user interfaces.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Section: 3-Column Project Grid with Filter Buttons -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">Academic, hackathon, and personal engineering builds filtered by domain.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="web">Web Dev</button>
+          <button type="button" class="filter-btn" data-filter="systems">Systems</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+          <article class="project-card" data-category="web">
+            <div class="card-tag">Web Dev</div>
+            <h3 class="card-title">PayTrack Expense Ledger</h3>
+            <p class="card-desc">
+              Responsive personal finance tracker featuring categorized spending charts, CSV export, and instant local persistence without backend latency.
+            </p>
+            <ul class="tech-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>Vanilla JS</li>
+            </ul>
+            <a href="#contact" class="card-link">Request Demo &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="systems">
+            <div class="card-tag">Systems</div>
+            <h3 class="card-title">MiniKV Storage Engine</h3>
+            <p class="card-desc">
+              A lightweight log-structured key-value database supporting concurrent reads, write-ahead logging, and automated compaction benchmarks.
+            </p>
+            <ul class="tech-list">
+              <li>C++</li>
+              <li>POSIX Threads</li>
+              <li>File I/O</li>
+            </ul>
+            <a href="#contact" class="card-link">View Architecture &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div class="card-tag">AI / ML</div>
+            <h3 class="card-title">CampusPulse Query Bot</h3>
+            <p class="card-desc">
+              Document retrieval assistant trained on academic handbooks to answer timetable, credit, and policy questions in under two seconds.
+            </p>
+            <ul class="tech-list">
+              <li>Python</li>
+              <li>NLP</li>
+              <li>REST API</li>
+            </ul>
+            <a href="#contact" class="card-link">Read Case Study &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="card-tag">Web Dev</div>
+            <h3 class="card-title">AlgoVisualizer Studio</h3>
+            <p class="card-desc">
+              Interactive browser sandbox animating Dijkstra's, A*, Merge Sort, and Quick Sort step-by-step with adjustable speed controls.
+            </p>
+            <ul class="tech-list">
+              <li>JavaScript</li>
+              <li>Canvas API</li>
+              <li>CSS Variables</li>
+            </ul>
+            <a href="#contact" class="card-link">Explore Code &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="systems">
+            <div class="card-tag">Systems</div>
+            <h3 class="card-title">NetScope Packet Monitor</h3>
+            <p class="card-desc">
+              Command-line network diagnostic tool that parses TCP/UDP traffic headers and highlights bandwidth spikes in real time.
+            </p>
+            <ul class="tech-list">
+              <li>C</li>
+              <li>Sockets</li>
+              <li>Linux</li>
+            </ul>
+            <a href="#contact" class="card-link">Inspect Specs &rarr;</a>
+          </article>
+
+          <article class="project-card" data-category="ai">
+            <div class="card-tag">AI / ML</div>
+            <h3 class="card-title">CropGuard Vision</h3>
+            <p class="card-desc">
+              Image classification pipeline identifying common leaf diseases from smartphone photos to help growers act early.
+            </p>
+            <ul class="tech-list">
+              <li>Python</li>
+              <li>OpenCV</li>
+              <li>CNN</li>
+            </ul>
+            <a href="#contact" class="card-link">See Metrics &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Secondary Section: About -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-content">
+          <h2 class="section-title">About Me</h2>
+          <p class="about-text">
+            I am pursuing my <strong>Bachelor of Technology in Computer Science &amp; Engineering (B.Tech CSE)</strong> at <strong>Bennett University</strong>. My coursework and side projects center on data structures, operating systems, database internals, and accessible frontend engineering.
+          </p>
+          <p class="about-text">
+            I enjoy turning ambiguous problem statements into clean, maintainable code—and I am actively seeking software engineering internship and entry-level opportunities where I can ship real-world impact.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <h3>Education</h3>
+            <p class="highlight-main">Bennett University</p>
+            <p class="highlight-sub">B.Tech in Computer Science &amp; Engineering</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Core Stack</h3>
+            <p class="highlight-main">C++, Python, JavaScript</p>
+            <p class="highlight-sub">HTML5, CSS3, SQL, Git, Linux</p>
+          </div>
+          <div class="highlight-card">
+            <h3>Focus Areas</h3>
+            <p class="highlight-main">Full-Stack &amp; Systems</p>
+            <p class="highlight-sub">Performance, APIs, Clean UI Architecture</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-wrapper">
+        <div class="section-header">
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">Hiring for an internship or software engineering role? Send a message below.</p>
+        </div>
+
+        <div id="formSuccess" class="success-banner" role="status" aria-live="polite" hidden>
+          Thank you for reaching out! Your message has been received and I'll get back to you shortly.
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g., Priya Sharma" autocomplete="name" />
+            <span class="error-text" id="nameError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="e.g., recruiter@company.com" autocomplete="email" />
+            <span class="error-text" id="emailError" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, team, or project..."></textarea>
+            <span class="error-text" id="messageError" role="alert"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="copyright">&copy; 2026 Charming Patel. All rights reserved.</p>
+      <ul class="social-links">
+        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="mailto:charming.patel@example.com">Email</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
