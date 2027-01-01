@@ -1,247 +1,3843 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="yellow">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Charming Patel </title>
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Charming Patel — Creative Full-Stack Developer & Problem Solver Portfolio. Interactive animations, modern skills, live projects, and developer lab." />
+  <title>Charming Patel — Portfolio</title>
+
+  <!-- Google Fonts with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & MULTI-THEME PALETTE SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-void: #050505;
+      --bg-base: #0a0a0a;
+      --bg-elevated: #121212;
+      --bg-card: rgba(16, 16, 16, 0.82);
+      --bg-card-hover: rgba(24, 24, 22, 0.94);
+      --bg-glass: rgba(10, 10, 10, 0.80);
+      --border-subtle: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(250, 204, 21, 0.28);
+
+      --text-primary: #ffffff;
+      --text-secondary: #c8c8cc;
+      --text-muted: #8a8a92;
+
+      --accent-1: #facc15;
+      --accent-2: #ffffff;
+      --accent-3: #fde047;
+      --accent-rgb-1: 250, 204, 21;
+      --accent-rgb-2: 255, 255, 255;
+      --accent-rgb-3: 253, 224, 71;
+      --gradient-hero: linear-gradient(120deg, #facc15 0%, #fef08a 46%, #ffffff 100%);
+      --gradient-card: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(255, 255, 255, 0.06), transparent 70%);
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+      --radius-xs: 8px;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+
+      --shadow-soft: 0 18px 45px -18px rgba(0, 0, 0, 0.72);
+      --shadow-glow: 0 0 36px -8px rgba(var(--accent-rgb-1), 0.35);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --fx-speed: 1;
+      --header-h: 76px;
+      --container-max: 1240px;
+    }
+html.reduced-fx * {
+      animation-duration: 0.01ms !important;
+      transition-duration: 120ms !important;
+    }
+
+    /* ==========================================================================
+       2. RESET, BASE TYPOGRAPHY & SCROLLBAR
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(var(--accent-rgb-1), 0.12), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.06), transparent 34%),
+        radial-gradient(circle at 52% 84%, rgba(var(--accent-rgb-1), 0.08), transparent 42%),
+        var(--bg-void);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    ::selection {
+      background: rgba(var(--accent-rgb-1), 0.28);
+      color: #fff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-void);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--accent-1), var(--accent-2));
+      border-radius: 99px;
+      border: 2px solid var(--bg-void);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      padding: 112px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. KEYFRAME ANIMATION LIBRARY (30+ CREATIVE ANIMATIONS)
+       ========================================================================== */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      33% { transform: translate3d(18px, -24px, 0) rotate(4deg); }
+      66% { transform: translate3d(-14px, 16px, 0) rotate(-3deg); }
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-24px, -32px, 0) scale(1.08); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.75; }
+      70% { transform: scale(1.55); opacity: 0; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    @keyframes blinkCaret {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes cubeSpin {
+      0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+      100% { transform: rotateX(378deg) rotateY(360deg) rotateZ(180deg); }
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotateX(70deg) rotateZ(0deg); }
+      100% { transform: rotateX(70deg) rotateZ(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      0% { transform: rotateX(62deg) rotateY(22deg) rotateZ(360deg); }
+      100% { transform: rotateX(62deg) rotateY(22deg) rotateZ(0deg); }
+    }
+
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+
+    @keyframes scanLine {
+      0% { transform: translateY(-100%); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(420%); opacity: 0; }
+    }
+
+    @keyframes morphBlob {
+      0%, 100% { border-radius: 58% 42% 64% 36% / 44% 56% 42% 58%; }
+      25% { border-radius: 41% 59% 46% 54% / 58% 42% 60% 40%; }
+      50% { border-radius: 62% 38% 42% 58% / 48% 58% 42% 52%; }
+      75% { border-radius: 36% 64% 55% 45% / 62% 38% 54% 46%; }
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.18); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes glitchSkew {
+      0%, 92%, 100% { transform: skew(0deg); text-shadow: none; }
+      93% { transform: skew(-8deg); text-shadow: -3px 0 var(--accent-1), 3px 0 var(--accent-2); }
+      95% { transform: skew(6deg); text-shadow: 3px 0 var(--accent-3), -3px 0 var(--accent-2); }
+      97% { transform: skew(-3deg); text-shadow: -2px 0 var(--accent-1); }
+    }
+
+    @keyframes waveText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes toastIn {
+      from { transform: translate3d(0, 22px, 0) scale(0.94); opacity: 0; }
+      to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+
+    @keyframes modalIn {
+      from { transform: translate3d(0, 18px, 0) scale(0.96); opacity: 0; }
+      to { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+
+    @keyframes borderSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes preloaderExit {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-105%); }
+    }
+
+    /* ==========================================================================
+       4. AMBIENT BACKGROUNDS, GRID, NOISE, CANVAS & CUSTOM CURSOR
+       ========================================================================== */
+    #aurora-canvas,
+    #matrix-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #aurora-canvas {
+      z-index: 0;
+      opacity: 0.72;
+    }
+
+    #matrix-canvas {
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #matrix-canvas.active {
+      opacity: 0.28;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 42%, black 22%, transparent 82%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.24;
+      animation: morphBlob 18s ease-in-out infinite, floatOrb 22s ease-in-out infinite;
+    }
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      top: -120px;
+      left: -80px;
+      background: var(--accent-1);
+    }
+    .orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 28%;
+      right: -130px;
+      background: var(--accent-2);
+      animation-delay: -6s;
+    }
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      bottom: -100px;
+      left: 34%;
+      background: var(--accent-3);
+      opacity: 0.16;
+      animation-delay: -11s;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.55px, transparent 0.55px);
+      background-size: 4px 4px;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 120;
+      background: var(--gradient-hero);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      box-shadow: 0 0 14px rgba(var(--accent-rgb-1), 0.8);
+      transition: width 60ms linear;
+    }
+
+
+    /* ==========================================================================
+       5. PRELOADER CURTAIN
+       ========================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: transform 0.75s var(--ease-out-expo), opacity 0.45s ease;
+    }
+    .preloader.is-done {
+      transform: translateY(-105%);
+      opacity: 0.92;
+      pointer-events: none;
+    }
+    .preloader-mark {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: rgba(16, 16, 16, 0.92);
+      border: 1px solid rgba(var(--accent-rgb-1), 0.35);
+      box-shadow: 0 0 40px rgba(var(--accent-rgb-1), 0.28);
+      overflow: hidden;
+    }
+    .preloader-mark::before {
+      content: '';
+      position: absolute;
+      inset: -50%;
+      background: conic-gradient(from 0deg, transparent, var(--accent-1), transparent, var(--accent-2), transparent);
+      animation: borderSpin 2.6s linear infinite;
+      opacity: 0.65;
+    }
+    .preloader-mark span {
+      position: relative;
+      z-index: 1;
+      width: 78px;
+      height: 78px;
+      border-radius: 21px;
+      background: #0a0a0a;
+      display: grid;
+      place-items: center;
+      background-image: var(--gradient-hero);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .preloader-bar {
+      width: min(260px, 70vw);
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .preloader-fill {
+      width: 0%;
+      height: 100%;
+      background: var(--gradient-hero);
+      border-radius: 99px;
+      transition: width 80ms linear;
+    }
+    .preloader-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       6. HEADER & STICKY GLASS NAVIGATION
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease, transform 0.35s ease;
+    }
+    .navbar.is-scrolled {
+      background: rgba(5, 5, 5, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb-1), 0.2), rgba(var(--accent-rgb-2), 0.28));
+      border: 1px solid rgba(var(--accent-rgb-1), 0.45);
+      box-shadow: 0 0 18px rgba(var(--accent-rgb-1), 0.22);
+      color: var(--text-primary);
+      transition: transform 0.3s var(--ease-spring);
+    }
+    .brand:hover .brand-badge {
+      transform: rotate(-8deg) scale(1.06);
+    }
+    .brand-name span {
+      color: var(--accent-1);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: rgba(16, 16, 16, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(12px);
+    }
+    .nav-link {
+      position: relative;
+      padding: 8px 16px;
+      font-size: 0.87rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: var(--radius-full);
+      transition: color 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+    .nav-link.is-active {
+      color: #04050a;
+      background: var(--accent-1);
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(var(--accent-rgb-1), 0.45);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(18, 18, 18, 0.76);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-spring), background 0.25s ease;
+    }
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(var(--accent-rgb-1), 0.5);
+      background: rgba(var(--accent-rgb-1), 0.1);
+      transform: translateY(-2px);
+    }
+    .icon-btn.is-active {
+      color: var(--accent-1);
+      border-color: rgba(var(--accent-rgb-1), 0.6);
+      box-shadow: 0 0 16px rgba(var(--accent-rgb-1), 0.25);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 5, 10, 0.92);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-drawer-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--text-primary);
+    }
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+    .mobile-drawer a:hover {
+      color: var(--accent-1);
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       7. SECTION HEADERS, BUTTONS & REVEAL UTILITIES
+       ========================================================================== */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(var(--accent-rgb-1), 0.28);
+      background: rgba(var(--accent-rgb-1), 0.08);
+      color: var(--accent-1);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      position: relative;
+    }
+    .eyebrow-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-1);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    .section-head {
+      max-width: 740px;
+      margin-bottom: 52px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: var(--gradient-hero);
+      background-size: 200% 200%;
+      animation: gradientShift 7s ease infinite;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.3s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    .btn:hover::after {
+      animation: shimmerSweep 0.75s ease;
+    }
+    .btn-primary {
+      background: var(--gradient-hero);
+      background-size: 200% 200%;
+      color: #04050a;
+      box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb-1), 0.75);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -8px rgba(var(--accent-rgb-1), 0.9);
+    }
+    .btn-secondary {
+      background: rgba(18, 18, 18, 0.80);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(var(--accent-rgb-1), 0.65);
+      background: rgba(var(--accent-rgb-1), 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo);
+    }
+    .reveal.reveal-left {
+      transform: translate3d(-32px, 0, 0);
+    }
+    .reveal.reveal-right {
+      transform: translate3d(32px, 0, 0);
+    }
+    .reveal.reveal-scale {
+      transform: scale(0.93);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Glass Spotlight Card Base */
+    .glass-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.35s ease, transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb-1), 0.14), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-card:hover {
+      border-color: rgba(var(--accent-rgb-1), 0.35);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-soft), 0 0 28px -14px rgba(var(--accent-rgb-1), 0.45);
+    }
+    .glass-card:hover::before {
+      opacity: 0;
+    }
+    .glass-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       8. HERO SECTION & 3D HOLOGRAPHIC CUBE
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      padding: calc(var(--header-h) + 46px) 0 104px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(var(--accent-rgb-3), 0.32);
+      background: rgba(var(--accent-rgb-3), 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-3);
+      margin-bottom: 24px;
+    }
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      position: relative;
+    }
+    .status-pulse::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-3);
+      animation: pulseRing 1.9s ease-out infinite;
+    }
+
+    .hero-greeting {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.9rem, 6.8vw, 5.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+    .hero-role {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2vw, 1.38rem);
+      color: var(--text-primary);
+      min-height: 2.1rem;
+      margin-bottom: 22px;
+    }
+    .role-prefix {
+      color: var(--accent-1);
+    }
+    .role-caret {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.2em;
+      background: var(--accent-1);
+      animation: blinkCaret 0.95s step-end infinite;
+      vertical-align: middle;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      color: var(--text-secondary);
+      font-size: 1.07rem;
+      line-height: 1.72;
+      margin-bottom: 32px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    /* Logo-Only Social Quick Dock */
+    .social-dock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(18, 18, 18, 0.80);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 0.28s var(--ease-spring);
+    }
+    .social-chip svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .social-chip:hover {
+      color: var(--text-primary);
+      border-color: var(--chip-color, var(--accent-1));
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px -10px var(--chip-color, rgba(var(--accent-rgb-1), 0.7));
+    }
+
+    /* Hero 3D Stage */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 430px;
+      perspective: 1100px;
+    }
+    .stage-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(var(--accent-rgb-1), 0.24), rgba(var(--accent-rgb-2), 0.12) 48%, transparent 72%);
+      filter: blur(28px);
+      animation: floatOrb 9s ease-in-out infinite;
+    }
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(var(--accent-rgb-1), 0.34);
+      pointer-events: none;
+    }
+    .orbit-1 {
+      width: 340px;
+      height: 340px;
+      animation: orbitSpin 16s linear infinite;
+    }
+    .orbit-2 {
+      width: 270px;
+      height: 270px;
+      border-color: rgba(var(--accent-rgb-2), 0.42);
+      animation: orbitSpinReverse 12s linear infinite;
+    }
+    .orbit-node {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 18px var(--accent-1);
+      transform: translateX(-50%);
+    }
+    .orbit-2 .orbit-node {
+      background: var(--accent-3);
+      box-shadow: 0 0 18px var(--accent-3);
+    }
+
+    .holo-cube-wrap {
+      width: 180px;
+      height: 180px;
+      perspective: 900px;
+      position: relative;
+      z-index: 2;
+      cursor: grab;
+    }
+    .holo-cube {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: cubeSpin 20s linear infinite;
+    }
+    .holo-cube-wrap:hover .holo-cube {
+      animation-play-state: paused;
+    }
+    .cube-face {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 1.5px solid rgba(var(--accent-rgb-1), 0.55);
+      background: linear-gradient(135deg, rgba(var(--accent-rgb-1), 0.14), rgba(var(--accent-rgb-2), 0.12));
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      box-shadow: inset 0 0 32px rgba(var(--accent-rgb-1), 0.16);
+      border-radius: 18px;
+      user-select: none;
+    }
+    .cube-face small {
+      font-size: 0.66rem;
+      color: var(--accent-1);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .face-front  { transform: translateZ(90px); }
+    .face-back   { transform: rotateY(180deg) translateZ(90px); }
+    .face-right  { transform: rotateY(90deg) translateZ(90px); }
+    .face-left   { transform: rotateY(-90deg) translateZ(90px); }
+    .face-top    { transform: rotateX(90deg) translateZ(90px); }
+    .face-bottom { transform: rotateX(-90deg) translateZ(90px); }
+
+    .hero-float-badge {
+      position: absolute;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(16, 16, 16, 0.88);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+      animation: floatSlow 6.5s ease-in-out infinite;
+      z-index: 3;
+    }
+    .hero-float-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-1);
+    }
+    .badge-tl { top: 26px; left: 4px; animation-delay: 0s; }
+    .badge-br { bottom: 32px; right: 2px; animation-delay: -2.4s; }
+    .badge-tr { top: 58px; right: 12px; animation-delay: -4.1s; }
+    .badge-tr .dot { background: var(--accent-3); }
+    .badge-br .dot { background: var(--accent-2); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 3;
+    }
+    .scroll-mouse {
+      width: 22px;
+      height: 36px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-mouse::before {
+      content: '';
+      width: 3px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--accent-1);
+      animation: floatSlow 1.8s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       9. KINETIC DUAL-ROW MARQUEE TICKER
+       ========================================================================== */
+    .marquee-band {
+      position: relative;
+      z-index: 2;
+      padding: 26px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(10, 10, 10, 0.86);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .marquee-band::before,
+    .marquee-band::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 110px;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .marquee-band::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--bg-void), transparent);
+    }
+    .marquee-band::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--bg-void), transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marqueeLeft 32s linear infinite;
+    }
+    .marquee-track.reverse {
+      animation: marqueeRight 38s linear infinite;
+    }
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: rgba(16, 22, 38, 0.72);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+    .marquee-pill:hover {
+      border-color: rgba(var(--accent-rgb-1), 0.55);
+      color: var(--text-primary);
+    }
+    .marquee-pill .spark {
+      color: var(--accent-1);
+    }
+
+    /* ==========================================================================
+       10. ABOUT BENTO GRID & INTERACTIVE TERMINAL
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .bento-card {
+      padding: 28px;
+    }
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .col-8 { grid-column: span 8; }
+    .col-12 { grid-column: span 12; }
+
+    .bento-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-1);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bento-heading {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .bento-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .pillar-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .pillar-item {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .pillar-item:hover {
+      border-color: rgba(var(--accent-rgb-1), 0.35);
+      transform: translateY(-2px);
+    }
+    .pillar-item strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+    .pillar-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat-box {
+      padding: 18px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.1;
+      background: var(--gradient-hero);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 5px;
+    }
+
+    /* Interactive Developer Terminal */
+    .terminal-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      background: rgba(8, 8, 8, 0.94);
+    }
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .term-dots {
+      display: flex;
+      gap: 7px;
+    }
+    .term-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .term-dots span:nth-child(1) { background: #ff5f57; }
+    .term-dots span:nth-child(2) { background: #febc2e; }
+    .term-dots span:nth-child(3) { background: #28c840; }
+    .term-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .terminal-body {
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      line-height: 1.65;
+      height: 270px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .term-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .term-line.cmd { color: var(--accent-1); }
+    .term-line.out { color: var(--text-secondary); }
+    .term-line.accent { color: var(--accent-3); }
+    .term-line.warn { color: #ffb703; }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .term-prompt {
+      color: var(--accent-3);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+    }
+    .term-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 18px 14px;
+    }
+    .term-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.03);
+      transition: all 0.2s ease;
+    }
+    .term-chip:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* Engineering Timeline */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .timeline-step {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .timeline-step:hover {
+      border-color: rgba(var(--accent-rgb-1), 0.45);
+      transform: translateY(-4px);
+    }
+    .timeline-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-1);
+      margin-bottom: 8px;
+    }
+    .timeline-step h4 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .timeline-step p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       11. SKILLS UNIVERSE, FILTERS & INTERACTIVE RADAR
+       ========================================================================== */
+    .skills-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 18, 18, 0.76);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+    .filter-tab:hover {
+      color: var(--text-primary);
+      border-color: rgba(var(--accent-rgb-1), 0.45);
+    }
+    .filter-tab.is-active {
+      background: var(--accent-1);
+      color: #04050a;
+      border-color: var(--accent-1);
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(var(--accent-rgb-1), 0.4);
+    }
+
+    .skill-search {
+      position: relative;
+      min-width: 240px;
+    }
+    .skill-search input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: rgba(18, 18, 18, 0.82);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .skill-search input:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb-1), 0.14);
+    }
+    .skill-search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 24px;
+      align-items: start;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb-1), 0.22), rgba(var(--accent-rgb-2), 0.26));
+      border: 1px solid rgba(var(--accent-rgb-1), 0.35);
+      flex-shrink: 0;
+    }
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      padding: 3px 8px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .skill-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .skill-bar-track {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: var(--gradient-hero);
+      transition: width 0.9s var(--ease-out-expo);
+    }
+
+    .skills-empty {
+      grid-column: 1 / -1;
+      padding: 40px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* Radar Sidebar Panel */
+    .radar-panel {
+      padding: 24px;
+      position: sticky;
+      top: calc(var(--header-h) + 20px);
+    }
+    .radar-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      margin: 12px 0 18px;
+    }
+    #radar-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .radar-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .radar-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .radar-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--text-primary);
+    }
+    .radar-btn.is-active {
+      background: rgba(var(--accent-rgb-1), 0.16);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* ==========================================================================
+       12. FEATURED PROJECT SHOWCASE (INTERACTIVE DEVICE FRAME)
+       ========================================================================== */
+    .project-showcase {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      padding: 28px;
+      align-items: center;
+    }
+    .device-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .device-switcher {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+    }
+    .device-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .device-btn.is-active {
+      background: var(--accent-1);
+      color: #04050a;
+      font-weight: 700;
+    }
+
+    .browser-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(7, 7, 7, 0.90);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+    .browser-frame {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: #101010;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      transition: width 0.5s var(--ease-out-expo), transform 0.5s var(--ease-out-expo);
+      position: relative;
+    }
+    .browser-frame.view-tablet { width: 76%; }
+    .browser-frame.view-mobile { width: 46%; min-width: 240px; }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #090909;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .browser-dots span:nth-child(1) { background: #ff5f57; }
+    .browser-dots span:nth-child(2) { background: #febc2e; }
+    .browser-dots span:nth-child(3) { background: #28c840; }
+    .browser-addr {
+      flex: 1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Stylized interactive mock preview of the Schooling Website */
+    .school-mock {
+      position: relative;
+      padding: 18px;
+      background: linear-gradient(155deg, #161612 0%, #0d0d0d 58%, #141208 100%);
+      min-height: 292px;
+      overflow: hidden;
+    }
+    .school-mock::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 60px;
+      top: 0;
+      background: linear-gradient(180deg, rgba(var(--accent-rgb-1), 0.14), transparent);
+      animation: scanLine 5.5s linear infinite;
+      pointer-events: none;
+    }
+    .mock-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+    .mock-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .mock-logo-ico {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #facc15, #ffffff);
+      display: grid;
+      place-items: center;
+      color: #04101f;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .mock-links {
+      display: flex;
+      gap: 10px;
+      font-size: 0.68rem;
+      color: #c8c8cc;
+    }
+    .browser-frame.view-mobile .mock-links { display: none; }
+    .mock-hero {
+      padding: 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(255, 255, 255, 0.08));
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      margin-bottom: 14px;
+    }
+    .mock-hero h5 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .mock-hero p {
+      font-size: 0.74rem;
+      color: #e4e4e7;
+      margin-bottom: 10px;
+    }
+    .mock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mock-pill {
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.09);
+      font-size: 0.66rem;
+      color: #ffffff;
+    }
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .browser-frame.view-mobile .mock-grid {
+      grid-template-columns: 1fr;
+    }
+    .mock-box {
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mock-box strong {
+      display: block;
+      font-size: 0.72rem;
+      color: #facc15;
+      margin-bottom: 3px;
+    }
+    .mock-box span {
+      font-size: 0.65rem;
+      color: #c8c8cc;
+      display: block;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .project-badge {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: rgba(var(--accent-rgb-3), 0.12);
+      border: 1px solid rgba(var(--accent-rgb-3), 0.35);
+      color: var(--accent-3);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .project-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.95rem;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .project-info p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+    .project-highlights {
+      display: grid;
+      gap: 8px;
+    }
+    .project-highlights li {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .project-highlights li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      flex-shrink: 0;
+    }
+    .stack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .stack-tag {
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+    }
+
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .upcoming-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .upcoming-status {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .upcoming-card h4 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+    }
+    .upcoming-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       14. CONNECT / LOGO-ONLY SOCIAL HUB & CONTACT COMPOSER
+       ========================================================================== */
+    .connect-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .social-card {
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      position: relative;
+    }
+    .social-logo-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.35s var(--ease-spring), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .social-logo-box svg {
+      width: 30px;
+      height: 30px;
+    }
+    .social-card:hover .social-logo-box {
+      transform: translateY(-5px) scale(1.08) rotate(-4deg);
+      border-color: var(--brand-color, var(--accent-1));
+      box-shadow: 0 12px 28px -8px var(--brand-color, rgba(var(--accent-rgb-1), 0.7));
+    }
+    .social-app-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .social-copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: rgba(8, 11, 20, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .social-copy-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* Quick Contact Form */
+    .contact-form-card {
+      padding: 28px;
+    }
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(10, 10, 10, 0.86);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .field textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent-1);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb-1), 0.14);
+    }
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .topic-pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .topic-pill.is-active {
+      background: rgba(var(--accent-rgb-1), 0.16);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* ==========================================================================
+       15. MODALS, COMMAND PALETTE, TOAST & BACK-TO-TOP
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(3, 5, 10, 0.78);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-lg);
+      background: #0d0d0d;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+      padding: 26px;
+      animation: modalIn 0.28s var(--ease-out-expo);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+    }
+    .modal-close:hover {
+      border-color: var(--accent-1);
+      color: var(--text-primary);
+    }
+
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 11px 18px;
+      border-radius: var(--radius-full);
+      background: rgba(14, 14, 14, 0.96);
+      border: 1px solid rgba(var(--accent-rgb-1), 0.48);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      animation: toastIn 0.28s var(--ease-out-expo);
+    }
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+    }
+
+    /* Back To Top Ring */
+    .to-top-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(14, 14, 14, 0.90);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      display: grid;
+      place-items: center;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: all 0.3s var(--ease-out-expo);
+    }
+    .to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .to-top-btn:hover {
+      border-color: var(--accent-1);
+      transform: translateY(-3px);
+    }
+    .to-top-ring {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+    .to-top-ring circle {
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    /* ==========================================================================
+       16. FOOTER
+       ========================================================================== */
+    .footer {
+      position: relative;
+      z-index: 2;
+      padding: 46px 0 38px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(5, 5, 5, 0.92);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+    .footer-social-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    .footer-social-btn:hover {
+      border-color: var(--accent-1);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       17. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-role,
+      .hero-cta-row,
+      .social-dock {
+        justify-content: center;
+      }
+      .hero-stage {
+        min-height: 360px;
+      }
+      .col-7, .col-5, .col-8, .col-4, .col-6 {
+        grid-column: span 12;
+      }
+      .skills-layout {
+        grid-template-columns: 1fr;
+      }
+      .radar-panel {
+        position: static;
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .project-showcase {
+        grid-template-columns: 1fr;
+      }
+      .connect-layout {
+        grid-template-columns: 1fr;
+      }
+      .timeline-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .upcoming-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links,
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillar-list {
+        grid-template-columns: 1fr;
+      }
+      .scroll-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .section {
+        padding: 80px 0;
+      }
+      .hero {
+        padding-top: calc(var(--header-h) + 28px);
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-row {
+        grid-template-columns: 1fr;
+      }
+      .lab-controls {
+        grid-template-columns: 1fr;
+      }
+      .browser-frame.view-tablet,
+      .browser-frame.view-mobile {
+        width: 100%;
+        min-width: 0;
+      }
+      .badge-tl, .badge-tr, .badge-br {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Sticky Top Navigation Bar -->
-  <header class="site-header" id="top">
-    <nav class="navbar container" aria-label="Primary Navigation">
-      <a href="#hero" class="logo" aria-label="Charming Patel Home">
-        <span class="logo-accent">Charming</span>Patel
+  <!-- Ambient Background Layers -->
+  <canvas id="aurora-canvas" aria-hidden="true"></canvas>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb orb-3" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="preloader-mark"><span>CP</span></div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
+    <div class="preloader-meta" id="preloader-meta">Initializing Portfolio · 0%</div>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand magnetic">
+        <span class="brand-badge">CP</span>
+        <span class="brand-name">Charming <span>Patel</span></span>
       </a>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#hero" class="nav-link">Home</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-nav="home">Home</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#skills" class="nav-link" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#connect" class="nav-link" data-nav="connect">Connect</a>
+      </nav>
 
       <div class="nav-actions">
-        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
-          <span class="theme-icon" aria-hidden="true">☾</span>
+        <button class="icon-btn" id="matrix-toggle" title="Toggle Matrix Rain" aria-label="Toggle Matrix Rain">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
         </button>
-        <button
-          type="button"
-          id="menuToggle"
-          class="hamburger"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="navLinks"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
+
+        
+
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <a href="#home" data-drawer-link>Home</a>
+    <a href="#about" data-drawer-link>About</a>
+    <a href="#skills" data-drawer-link>Skills</a>
+    <a href="#projects" data-drawer-link>Projects</a>
+    <a href="#connect" data-drawer-link>Connect</a>
+  </div>
+
   <main>
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-      <div class="container hero-inner">
-        <p class="hero-badge">B.Tech CSE · Bennett University</p>
-        <h1 class="hero-title">Engineering Reliable Software for Modern Web &amp; Systems</h1>
-        <p class="hero-subtitle">
-          I'm Charming Patel, a Computer Science undergraduate focused on building fast, scalable full-stack applications and clean user interfaces.
-        </p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    <!-- ========================================================================
+         HERO SECTION
+         ======================================================================== -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status">
+            <span class="status-pulse"></span>
+            <span>Open to Opportunities · Creative Full-Stack Dev</span>
+          </div>
+
+          <p class="hero-greeting">// Hello world, I am</p>
+
+          <h1 class="hero-title">
+            <span class="gradient-text">Charming</span><br />
+            Patel
+          </h1>
+
+          <div class="hero-role" aria-live="polite">
+            <span class="role-prefix">&gt;</span>
+            <span id="typewriter-text">Full-Stack Developer</span>
+            <span class="role-caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-desc">
+            I craft fast, responsive, and motion-rich web applications—blending clean computer science fundamentals, modern full-stack engineering, and expressive UI animations that keep recruiters and users hooked from the very first frame.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#projects" class="btn btn-primary magnetic">
+              <span>Explore Projects</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#about" class="btn btn-secondary magnetic" id="jump-terminal-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              <span>Launch Terminal</span>
+            </a>
+          </div>
+
+          <!-- Logo + App Name Only Social Quick Dock -->
+          <div class="social-dock" aria-label="Social Links">
+            <a href="mailto:hello.charmingpatel@gmail.com" class="social-chip" style="--chip-color:#ea4335;" aria-label="Gmail">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#EA4335" stroke-width="1.9"/>
+                <path d="m22 8-10 6L2 8" stroke="#EA4335" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Gmail</span>
+            </a>
+            <a href="https://github.com/charmingpatel" target="_blank" rel="noopener noreferrer" class="social-chip" style="--chip-color:#e2e8f0;" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/charmingpatel" target="_blank" rel="noopener noreferrer" class="social-chip" style="--chip-color:#0a66c2;" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="#0A66C2">
+                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://www.geeksforgeeks.org/profile/charmingpe300" target="_blank" rel="noopener noreferrer" class="social-chip" style="--chip-color:#2f8d46;" aria-label="GeeksforGeeks">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 12H5.5a3.5 3.5 0 1 0 3.2 4.9M12 12h6.5a3.5 3.5 0 1 1-3.2 4.9M12 12V7.5M9.5 9.5a3.5 3.5 0 0 1 5 0" stroke="#2F8D46" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>GeeksforGeeks</span>
+            </a>
+            <a href="https://www.instagram.com/charmingpatel91/" target="_blank" rel="noopener noreferrer" class="social-chip" style="--chip-color:#e1306c;" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="#E1306C" stroke-width="1.9"/>
+                <circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="1.9"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://x.com/charmingpatel91" target="_blank" rel="noopener noreferrer" class="social-chip" style="--chip-color:#f8fafc;" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.7l4.63 6.122L18.244 2Zm-1.14 18.04h1.8L7.23 3.86H5.3L17.104 20.04Z"/>
+              </svg>
+              <span>X</span>
+            </a>
+          </div>
         </div>
+
+        <!-- 3D Interactive Holographic Cube Stage -->
+        <div class="hero-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="orbit-ring orbit-1"><span class="orbit-node"></span></div>
+          <div class="orbit-ring orbit-2"><span class="orbit-node"></span></div>
+
+          <div class="holo-cube-wrap" id="holo-cube-wrap" title="Hover to pause · Interactive 3D Cube">
+            <div class="holo-cube" id="holo-cube">
+              <div class="cube-face face-front">&lt;HTML5/&gt;<small>Structure</small></div>
+              <div class="cube-face face-back">{ CSS3 }<small>Motion</small></div>
+              <div class="cube-face face-right">JS / TS<small>Logic</small></div>
+              <div class="cube-face face-left">DSA<small>Speed</small></div>
+              <div class="cube-face face-top">REACT<small>UI Engine</small></div>
+              <div class="cube-face face-bottom">CLOUD<small>Scale</small></div>
+            </div>
+          </div>
+
+          <div class="hero-float-badge badge-tl">
+            <span class="dot"></span>
+            <span>60fps CSS &amp; Canvas</span>
+          </div>
+          <div class="hero-float-badge badge-tr">
+            <span class="dot"></span>
+            <span>Clean Architecture</span>
+          </div>
+          <div class="hero-float-badge badge-br">
+            <span class="dot"></span>
+            <span>Recruiter-Ready Stack</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
       </div>
     </section>
 
-    <!-- Main Section: 3-Column Project Grid with Filter Buttons -->
-    <section id="projects" class="section projects-section">
+    <!-- ========================================================================
+         INFINITE DUAL-ROW KINETIC MARQUEE
+         ======================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-row-1"></div>
+      <div class="marquee-track reverse" id="marquee-row-2"></div>
+    </div>
+
+    <!-- ========================================================================
+         ABOUT & INTERACTIVE TERMINAL (BENTO GRID)
+         ======================================================================== -->
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-subtitle">Academic, hackathon, and personal engineering builds filtered by domain.</p>
-        </div>
-
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="web">Web Dev</button>
-          <button type="button" class="filter-btn" data-filter="systems">Systems</button>
-          <button type="button" class="filter-btn" data-filter="ai">AI / ML</button>
-        </div>
-
-        <div class="project-grid" id="projectGrid">
-          <article class="project-card" data-category="web">
-            <div class="card-tag">Web Dev</div>
-            <h3 class="card-title">PayTrack Expense Ledger</h3>
-            <p class="card-desc">
-              Responsive personal finance tracker featuring categorized spending charts, CSV export, and instant local persistence without backend latency.
-            </p>
-            <ul class="tech-list">
-              <li>HTML5</li>
-              <li>CSS Grid</li>
-              <li>Vanilla JS</li>
-            </ul>
-            <a href="#contact" class="card-link">Request Demo &rarr;</a>
-          </article>
-
-          <article class="project-card" data-category="systems">
-            <div class="card-tag">Systems</div>
-            <h3 class="card-title">MiniKV Storage Engine</h3>
-            <p class="card-desc">
-              A lightweight log-structured key-value database supporting concurrent reads, write-ahead logging, and automated compaction benchmarks.
-            </p>
-            <ul class="tech-list">
-              <li>C++</li>
-              <li>POSIX Threads</li>
-              <li>File I/O</li>
-            </ul>
-            <a href="#contact" class="card-link">View Architecture &rarr;</a>
-          </article>
-
-          <article class="project-card" data-category="ai">
-            <div class="card-tag">AI / ML</div>
-            <h3 class="card-title">CampusPulse Query Bot</h3>
-            <p class="card-desc">
-              Document retrieval assistant trained on academic handbooks to answer timetable, credit, and policy questions in under two seconds.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>NLP</li>
-              <li>REST API</li>
-            </ul>
-            <a href="#contact" class="card-link">Read Case Study &rarr;</a>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <div class="card-tag">Web Dev</div>
-            <h3 class="card-title">AlgoVisualizer Studio</h3>
-            <p class="card-desc">
-              Interactive browser sandbox animating Dijkstra's, A*, Merge Sort, and Quick Sort step-by-step with adjustable speed controls.
-            </p>
-            <ul class="tech-list">
-              <li>JavaScript</li>
-              <li>Canvas API</li>
-              <li>CSS Variables</li>
-            </ul>
-            <a href="#contact" class="card-link">Explore Code &rarr;</a>
-          </article>
-
-          <article class="project-card" data-category="systems">
-            <div class="card-tag">Systems</div>
-            <h3 class="card-title">NetScope Packet Monitor</h3>
-            <p class="card-desc">
-              Command-line network diagnostic tool that parses TCP/UDP traffic headers and highlights bandwidth spikes in real time.
-            </p>
-            <ul class="tech-list">
-              <li>C</li>
-              <li>Sockets</li>
-              <li>Linux</li>
-            </ul>
-            <a href="#contact" class="card-link">Inspect Specs &rarr;</a>
-          </article>
-
-          <article class="project-card" data-category="ai">
-            <div class="card-tag">AI / ML</div>
-            <h3 class="card-title">CropGuard Vision</h3>
-            <p class="card-desc">
-              Image classification pipeline identifying common leaf diseases from smartphone photos to help growers act early.
-            </p>
-            <ul class="tech-list">
-              <li>Python</li>
-              <li>OpenCV</li>
-              <li>CNN</li>
-            </ul>
-            <a href="#contact" class="card-link">See Metrics &rarr;</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Secondary Section: About -->
-    <section id="about" class="section about-section">
-      <div class="container about-grid">
-        <div class="about-content">
-          <h2 class="section-title">About Me</h2>
-          <p class="about-text">
-            I am pursuing my <strong>Bachelor of Technology in Computer Science &amp; Engineering (B.Tech CSE)</strong> at <strong>Bennett University</strong>. My coursework and side projects center on data structures, operating systems, database internals, and accessible frontend engineering.
-          </p>
-          <p class="about-text">
-            I enjoy turning ambiguous problem statements into clean, maintainable code—and I am actively seeking software engineering internship and entry-level opportunities where I can ship real-world impact.
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>About &amp; Terminal</div>
+          <h2 class="section-title">Engineering with <span class="gradient-text">precision</span> and creative soul.</h2>
+          <p class="section-subtitle">
+            From responsive front-end animations to strong problem-solving habits, I focus on building software that feels effortless for users and clear for teams to scale.
           </p>
         </div>
 
-        <div class="about-highlights">
-          <div class="highlight-card">
-            <h3>Education</h3>
-            <p class="highlight-main">Bennett University</p>
-            <p class="highlight-sub">B.Tech in Computer Science &amp; Engineering</p>
+        <div class="bento-grid">
+          <!-- Developer Manifesto Card -->
+          <div class="glass-card bento-card col-7 tilt-card reveal reveal-left">
+            <div class="bento-label">
+              <span>// Identity</span>
+              <span>India · Remote-Ready</span>
+            </div>
+            <h3 class="bento-heading">Hi, I'm Charming Patel — a builder obsessed with craft.</h3>
+            <p class="bento-text">
+              I combine classic computer science foundations (Data Structures, Algorithms, Object-Oriented Programming, SQL) with modern web technologies recruiters care about today—React, TypeScript, Node.js, cloud deployment, and AI API integration. Every interface I ship prioritizes speed, clean visual hierarchy, and smooth interaction design.
+            </p>
+
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <strong>Motion-First Interfaces</strong>
+                <span>Hardware-accelerated CSS transforms &amp; 60fps canvas visuals.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Full-Stack Readiness</strong>
+                <span>Modern UI layered cleanly over REST APIs &amp; structured databases.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>DSA &amp; Problem Solving</strong>
+                <span>Consistent practice on GeeksforGeeks for sharp algorithmic thinking.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>Ship &amp; Deploy Culture</strong>
+                <span>Version control, responsive QA, and live Vercel deployments.</span>
+              </div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <div class="stat-num" data-count="28" data-suffix="+">0</div>
+                <div class="stat-lbl">Skills Mapped</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-count="10" data-suffix="">0</div>
+                <div class="stat-lbl">Core Languages</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" data-count="60" data-suffix="fps">0</div>
+                <div class="stat-lbl">Motion Target</div>
+              </div>
+            </div>
           </div>
-          <div class="highlight-card">
-            <h3>Core Stack</h3>
-            <p class="highlight-main">C++, Python, JavaScript</p>
-            <p class="highlight-sub">HTML5, CSS3, SQL, Git, Linux</p>
+
+          <!-- Interactive Terminal Card -->
+          <div class="glass-card terminal-card col-5 reveal reveal-right" id="terminal-section">
+            <div class="terminal-top">
+              <div class="term-dots"><span></span><span></span><span></span></div>
+              <div class="term-title">charming@portfolio: ~</div>
+              <button class="term-chip" id="term-clear-btn">clear</button>
+            </div>
+
+            <div class="terminal-body" id="terminal-body" role="log" aria-live="polite"></div>
+
+            <div class="term-suggestions">
+              <button class="term-chip" data-cmd="help">help</button>
+              <button class="term-chip" data-cmd="whoami">whoami</button>
+              <button class="term-chip" data-cmd="skills">skills</button>
+              <button class="term-chip" data-cmd="project">project</button>
+              <button class="term-chip" data-cmd="socials">socials</button>
+              <button class="term-chip" data-cmd="matrix">matrix</button>
+              <button class="term-chip" data-cmd="confetti">confetti</button>
+            </div>
+
+            <form class="term-input-row" id="terminal-form">
+              <span class="term-prompt">$</span>
+              <input type="text" id="terminal-input" class="term-input" placeholder="Type a command (try: help)..." autocomplete="off" spellcheck="false" />
+            </form>
           </div>
-          <div class="highlight-card">
-            <h3>Focus Areas</h3>
-            <p class="highlight-main">Full-Stack &amp; Systems</p>
-            <p class="highlight-sub">Performance, APIs, Clean UI Architecture</p>
+
+          <!-- Engineering Workflow Row -->
+          <div class="glass-card bento-card col-12 reveal">
+            <div class="bento-label">
+              <span>// How I Build</span>
+              <span>Concept → Production</span>
+            </div>
+            <div class="timeline-row">
+              <div class="timeline-step">
+                <div class="timeline-num">01 / DISCOVER</div>
+                <h4>Map the Problem</h4>
+                <p>Break down user journeys, core goals, edge cases, and responsive breakpoints before writing code.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-num">02 / ARCHITECT</div>
+                <h4>Clean Structure</h4>
+                <p>Design modular components, accessible semantic HTML, reusable tokens, and predictable state logic.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-num">03 / ANIMATE</div>
+                <h4>Add Creative Soul</h4>
+                <p>Layer subtle micro-interactions, GPU-friendly transitions, and interactive visual feedback with restraint.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-num">04 / DEPLOY</div>
+                <h4>Verify &amp; Ship</h4>
+                <p>Audit mobile layouts, performance, and console health before shipping live to modern cloud hosts like Vercel.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact-section">
-      <div class="container contact-wrapper">
-        <div class="section-header">
-          <h2 class="section-title">Let's Connect</h2>
-          <p class="section-subtitle">Hiring for an internship or software engineering role? Send a message below.</p>
+    <!-- ========================================================================
+         SKILLS UNIVERSE & INTERACTIVE RECRUITER RADAR
+         ======================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Tech Stack &amp; Capabilities</div>
+          <h2 class="section-title">Languages &amp; <span class="gradient-text">recruiter-ready</span> skills.</h2>
+          <p class="section-subtitle">
+            Covering essential programming languages alongside modern full-stack, cloud, DevOps, AI integration, and CS fundamentals. Click any skill card to inspect why teams value it.
+          </p>
         </div>
 
-        <div id="formSuccess" class="success-banner" role="status" aria-live="polite" hidden>
-          Thank you for reaching out! Your message has been received and I'll get back to you shortly.
+        <div class="skills-toolbar reveal">
+          <div class="filter-tabs" id="skill-filters" role="tablist" aria-label="Skill categories">
+            <button class="filter-tab is-active" data-filter="all" role="tab">All</button>
+            <button class="filter-tab" data-filter="languages" role="tab">Languages</button>
+            <button class="filter-tab" data-filter="frontend" role="tab">Frontend</button>
+            <button class="filter-tab" data-filter="backend" role="tab">Backend &amp; DB</button>
+            <button class="filter-tab" data-filter="cloud" role="tab">Cloud &amp; DevOps</button>
+            <button class="filter-tab" data-filter="ai" role="tab">AI &amp; Modern</button>
+            <button class="filter-tab" data-filter="cs" role="tab">Core CS &amp; DSA</button>
+          </div>
+
+          <div class="skill-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="skill-search-input" placeholder="Search skills (e.g. React, C++, AI)..." aria-label="Search skills" />
+          </div>
         </div>
 
-        <form id="contactForm" class="contact-form" novalidate>
-          <div class="form-group">
-            <label for="name">Full Name</label>
-            <input type="text" id="name" name="name" placeholder="e.g., Priya Sharma" autocomplete="name" />
-            <span class="error-text" id="nameError" role="alert"></span>
+        <div class="skills-layout">
+          <div class="skills-grid" id="skills-grid" aria-live="polite"></div>
+
+          <aside class="glass-card radar-panel reveal reveal-right">
+            <div class="bento-label">
+              <span>// Capability Radar</span>
+              <span>Interactive</span>
+            </div>
+            <h3 class="bento-heading" style="font-size:1.25rem;margin-bottom:4px;">Profile Balance</h3>
+            <p style="font-size:0.82rem;color:var(--text-secondary);">Switch focus views to visualize stack alignment across core roles.</p>
+
+            <div class="radar-wrap">
+              <canvas id="radar-canvas" width="320" height="320"></canvas>
+            </div>
+
+            <div class="radar-presets" id="radar-presets">
+              <button class="radar-btn is-active" data-preset="fullstack">Full-Stack</button>
+              <button class="radar-btn" data-preset="frontend">Frontend UI</button>
+              <button class="radar-btn" data-preset="backend">DSA &amp; Backend</button>
+              <button class="radar-btn" data-preset="ai">AI-Ready Dev</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         FEATURED PROJECT SHOWCASE
+         ======================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Featured Work</div>
+          <h2 class="section-title">Live project <span class="gradient-text">spotlight</span>.</h2>
+          <p class="section-subtitle">
+            Preview my live schooling website inside an interactive multi-device frame—switch between Desktop, Tablet, and Mobile layouts, or jump straight to the live deployment on Vercel.
+          </p>
+        </div>
+
+        <div class="glass-card project-showcase tilt-card reveal">
+          <div>
+            <div class="device-toolbar">
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);">INTERACTIVE PREVIEW</span>
+              <div class="device-switcher" role="group" aria-label="Viewport preview mode">
+                <button class="device-btn is-active" data-view="desktop">Desktop</button>
+                <button class="device-btn" data-view="tablet">Tablet</button>
+                <button class="device-btn" data-view="mobile">Mobile</button>
+              </div>
+            </div>
+
+            <div class="browser-stage">
+              <div class="browser-frame" id="browser-frame">
+                <div class="browser-bar">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <div class="browser-addr">takshshilaprimaryschool.vercel.app</div>
+                </div>
+                <div class="school-mock">
+                  <div class="mock-nav">
+                    <div class="mock-logo">
+                      <span class="mock-logo-ico">T</span>
+                      <span>Takshshila Primary School</span>
+                    </div>
+                    <div class="mock-links">
+                      <span>Home</span>
+                      <span>About</span>
+                      <span>Academics</span>
+                      <span>Contact</span>
+                    </div>
+                  </div>
+                  <div class="mock-hero">
+                    <h5>Schooling Website</h5>
+                    <p>Clean, welcoming, and responsive digital presence built for students, parents, and educators.</p>
+                    <div class="mock-pills">
+                      <span class="mock-pill">Responsive Layout</span>
+                      <span class="mock-pill">Vercel Hosted</span>
+                      <span class="mock-pill">Fast Load</span>
+                    </div>
+                  </div>
+                  <div class="mock-grid">
+                    <div class="mock-box">
+                      <strong>Academics</strong>
+                      <span>Clear sections for school programs &amp; updates.</span>
+                    </div>
+                    <div class="mock-box">
+                      <strong>Information</strong>
+                      <span>Easy navigation designed for parents on mobile.</span>
+                    </div>
+                    <div class="mock-box">
+                      <strong>Deployment</strong>
+                      <span>Live production build hosted on Vercel CDN.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="e.g., recruiter@company.com" autocomplete="email" />
-            <span class="error-text" id="emailError" role="alert"></span>
+          <div class="project-info">
+            <div class="project-badge">
+              <span class="status-pulse"></span>
+              <span>LIVE DEPLOYMENT</span>
+            </div>
+
+            <h3>Takshshila Primary School Website</h3>
+
+            <p>
+              A dedicated schooling website crafted to deliver a clear, modern, and mobile-friendly web experience for Takshshila Primary School. Built with structured layout design, smooth navigation, and deployed live on Vercel for reliable global access.
+            </p>
+
+            <ul class="project-highlights">
+              <li>Designed to feel approachable and clear across phones, tablets, and desktops.</li>
+              <li>Clean semantic structure focused on readability and intuitive navigation.</li>
+              <li>Zero-friction production deployment powered by Vercel.</li>
+            </ul>
+
+            <div class="stack-row">
+              <span class="stack-tag">HTML5</span>
+              <span class="stack-tag">CSS3</span>
+              <span class="stack-tag">JavaScript</span>
+              <span class="stack-tag">Responsive UI</span>
+              <span class="stack-tag">Vercel</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+              <a href="https://takshshilaprimaryschool.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">
+                <span>Visit Live Site</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+              <button class="btn btn-secondary" id="copy-project-link-btn">
+                <span>Copy Link</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Concept Slots -->
+        <div class="upcoming-grid">
+          <div class="glass-card upcoming-card reveal">
+            <span class="upcoming-status">Next Lab Concept</span>
+            <h4>AI Study &amp; Interview Assistant</h4>
+            <p>Interactive coding prep workspace combining flashcards, timed DSA drills, and LLM-assisted code explanations.</p>
+          </div>
+          <div class="glass-card upcoming-card reveal">
+            <span class="upcoming-status">Next Lab Concept</span>
+            <h4>Algorithm Visualizer Studio</h4>
+            <p>Step-by-step animated sorting, pathfinding, and tree traversal playground built with smooth HTML5 Canvas rendering.</p>
+          </div>
+          <div class="glass-card upcoming-card reveal">
+            <span class="upcoming-status">Next Lab Concept</span>
+            <h4>Full-Stack Task &amp; Sprint Hub</h4>
+            <p>Modern collaborative dashboard exploring REST APIs, authentication flows, PostgreSQL schemas, and real-time UI updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         CONNECT HUB (LOGO + APP NAME ONLY) & MESSAGE COMPOSER
+         ======================================================================== -->
+    <section class="section" id="connect">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>Let's Connect</div>
+          <h2 class="section-title">Find me across the <span class="gradient-text">web</span>.</h2>
+          <p class="section-subtitle">
+            Tap any app card below to open the profile directly—clean, minimal, logo and app name only.
+          </p>
+        </div>
+
+        <div class="connect-layout">
+          <div class="social-grid reveal reveal-left">
+            <!-- Gmail -->
+            <div class="glass-card social-card tilt-card" style="--brand-color:#ea4335;">
+              <button class="social-copy-btn" id="copy-gmail-btn" title="Copy email address">Copy</button>
+              <a href="mailto:hello.charmingpatel@gmail.com" style="display:flex;flex-direction:column;align-items:center;gap:14px;" aria-label="Gmail">
+                <div class="social-logo-box">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#EA4335" stroke-width="2"/>
+                    <path d="m22 8-10 6L2 8" stroke="#EA4335" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span class="social-app-name">Gmail</span>
+              </a>
+            </div>
+
+            <!-- GitHub -->
+            <a href="https://github.com/charmingpatel" target="_blank" rel="noopener noreferrer" class="glass-card social-card tilt-card" style="--brand-color:#e2e8f0;" aria-label="GitHub">
+              <div class="social-logo-box">
+                <svg viewBox="0 0 24 24" fill="#f1f5f9">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+              </div>
+              <span class="social-app-name">GitHub</span>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/charmingpatel" target="_blank" rel="noopener noreferrer" class="glass-card social-card tilt-card" style="--brand-color:#0a66c2;" aria-label="LinkedIn">
+              <div class="social-logo-box">
+                <svg viewBox="0 0 24 24" fill="#0A66C2">
+                  <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+                </svg>
+              </div>
+              <span class="social-app-name">LinkedIn</span>
+            </a>
+
+            <!-- GeeksforGeeks -->
+            <a href="https://www.geeksforgeeks.org/profile/charmingpe300" target="_blank" rel="noopener noreferrer" class="glass-card social-card tilt-card" style="--brand-color:#2f8d46;" aria-label="GeeksforGeeks">
+              <div class="social-logo-box">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 12H5.5a3.5 3.5 0 1 0 3.2 4.9M12 12h6.5a3.5 3.5 0 1 1-3.2 4.9M12 12V7.5M9.5 9.5a3.5 3.5 0 0 1 5 0" stroke="#2F8D46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="social-app-name">GeeksforGeeks</span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/charmingpatel91/" target="_blank" rel="noopener noreferrer" class="glass-card social-card tilt-card" style="--brand-color:#e1306c;" aria-label="Instagram">
+              <div class="social-logo-box">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="#E1306C" stroke-width="2"/>
+                  <circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="2"/>
+                  <circle cx="17.5" cy="6.5" r="1.3" fill="#E1306C"/>
+                </svg>
+              </div>
+              <span class="social-app-name">Instagram</span>
+            </a>
+
+            <!-- X -->
+            <a href="https://x.com/charmingpatel91" target="_blank" rel="noopener noreferrer" class="glass-card social-card tilt-card" style="--brand-color:#ffffff;" aria-label="X">
+              <div class="social-logo-box">
+                <svg viewBox="0 0 24 24" fill="#f8fafc">
+                  <path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.7l4.63 6.122L18.244 2Zm-1.14 18.04h1.8L7.23 3.86H5.3L17.104 20.04Z"/>
+                </svg>
+              </div>
+              <span class="social-app-name">X</span>
+            </a>
           </div>
 
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, team, or project..."></textarea>
-            <span class="error-text" id="messageError" role="alert"></span>
-          </div>
+          <!-- Quick Message Composer -->
+          <div class="glass-card contact-form-card reveal reveal-right">
+            <div class="bento-label">
+              <span>// Quick Note</span>
+              <span>Instant Draft</span>
+            </div>
+            <h3 class="bento-heading" style="margin-bottom:6px;">Start a conversation</h3>
+            <p style="font-size:0.86rem;color:var(--text-secondary);">Pick a topic and compose a quick note—clicking send launches your pre-filled Gmail draft or copies it cleanly.</p>
 
-          <button type="submit" class="btn btn-primary btn-submit">Send Message</button>
-        </form>
+            <form class="form-grid" id="contact-form">
+              <div class="topic-pills" id="topic-pills">
+                <button type="button" class="topic-pill is-active" data-topic="Hiring / Role">Hiring / Role</button>
+                <button type="button" class="topic-pill" data-topic="Freelance Project">Freelance Project</button>
+                <button type="button" class="topic-pill" data-topic="Collaboration">Collaboration</button>
+                <button type="button" class="topic-pill" data-topic="Just Saying Hi">Say Hi</button>
+              </div>
+
+              <div class="field">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" placeholder="Alex Rivera" required />
+              </div>
+
+              <div class="field">
+                <label for="contact-msg">Message <span id="msg-count">0 / 400</span></label>
+                <textarea id="contact-msg" maxlength="400" placeholder="Tell me about the role, project, or idea..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary magnetic" style="width:100%;">
+                <span>Open in Gmail</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Simple Footer -->
-  <footer class="site-footer">
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer">
     <div class="container footer-inner">
-      <p class="copyright">&copy; 2026 Charming Patel. All rights reserved.</p>
-      <ul class="social-links">
-        <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a href="mailto:charming.patel@example.com">Email</a></li>
-      </ul>
+      <div>
+        <a href="#home" class="brand" style="margin-bottom:8px;">
+          <span class="brand-badge">CP</span>
+          <span class="brand-name">Charming <span>Patel</span></span>
+        </a>
+        <p class="footer-copy">© 2027 Charming Patel · Crafted with HTML, CSS, JS &amp; creative motion.</p>
+      </div>
+
+      <div class="footer-links" aria-label="Footer Social Links">
+        <a href="mailto:hello.charmingpatel@gmail.com" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#EA4335" stroke-width="2"/><path d="m22 8-10 6L2 8" stroke="#EA4335" stroke-width="2"/></svg>
+          <span>Gmail</span>
+        </a>
+        <a href="https://github.com/charmingpatel" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/charmingpatel" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="#0A66C2"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://www.geeksforgeeks.org/profile/charmingpe300" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 12H5.5a3.5 3.5 0 1 0 3.2 4.9M12 12h6.5a3.5 3.5 0 1 1-3.2 4.9M12 12V7.5M9.5 9.5a3.5 3.5 0 0 1 5 0" stroke="#2F8D46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>GeeksforGeeks</span>
+        </a>
+        <a href="https://www.instagram.com/charmingpatel91/" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#E1306C" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#E1306C" stroke-width="2"/></svg>
+          <span>Instagram</span>
+        </a>
+        <a href="https://x.com/charmingpatel91" target="_blank" rel="noopener noreferrer" class="footer-social-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.11 8.126L22.75 22h-6.54l-5.12-6.695L5.23 22H1.97l7.6-8.69L1.5 2h6.7l4.63 6.122L18.244 2Zm-1.14 18.04h1.8L7.23 3.86H5.3L17.104 20.04Z"/></svg>
+          <span>X</span>
+        </a>
+      </div>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <!-- Skill Detail Modal -->
+  <div class="modal-backdrop" id="skill-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="skill-modal-close" aria-label="Close skill modal">✕</button>
+      <div class="bento-label" id="skill-modal-cat">CATEGORY</div>
+      <h3 id="skill-modal-title" class="bento-heading" style="font-size:1.7rem;">Skill Name</h3>
+      <p id="skill-modal-desc" class="bento-text" style="margin-bottom:18px;"></p>
+      <div style="padding:14px;border-radius:12px;background:rgba(var(--accent-rgb-1),0.08);border:1px solid rgba(var(--accent-rgb-1),0.26);margin-bottom:16px;">
+        <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-1);margin-bottom:4px;">WHY RECRUITERS LOVE IT</div>
+        <p id="skill-modal-why" style="font-size:0.88rem;color:var(--text-primary);line-height:1.55;"></p>
+      </div>
+      <div class="skill-meta">
+        <span>Focus Level</span>
+        <span id="skill-modal-level">90%</span>
+      </div>
+      <div class="skill-bar-track" style="height:8px;">
+        <div class="skill-bar-fill" id="skill-modal-bar" style="width:90%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll To Top Progress Ring -->
+  <button class="to-top-btn" id="to-top-btn" aria-label="Back to top">
+    <svg class="to-top-ring" viewBox="0 0 50 50">
+      <circle cx="25" cy="25" r="22" stroke="rgba(255,255,255,0.08)"></circle>
+      <circle cx="25" cy="25" r="22" id="to-top-circle" stroke="var(--accent-1)" stroke-dasharray="138.23" stroke-dashoffset="138.23"></circle>
+    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Optional celebratory burst canvas -->
+  <canvas id="confetti-canvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:450;" aria-hidden="true"></canvas>
+
+  <!-- ==========================================================================
+       JAVASCRIPT ENGINE — INTERACTIONS, PHYSICS, TERMINAL, RADAR & FX
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         A. CORE DATA (SKILLS, MARQUEE, RADAR, COMMANDS)
+         ------------------------------------------------------------------------ */
+      const EMAIL_RAW = 'hello.charmingpatel@gmail.com';
+      const PROJECT_URL = 'https://takshshilaprimaryschool.vercel.app';
+
+      const SKILLS_DATA = [
+        // Languages (10)
+        { id: 'js', name: 'JavaScript', code: 'JS', cat: 'languages', catLabel: 'Language', level: 92, desc: 'Modern ES2024+, async/await, DOM mastery, closures, event loops, and interactive UI engineering.', why: 'The universal language powering modern web apps, serverless APIs, and full-stack startups.' },
+        { id: 'ts', name: 'TypeScript', code: 'TS', cat: 'languages', catLabel: 'Language', level: 84, desc: 'Static typing, generics, strict interfaces, and scalable maintainable codebases for production apps.', why: 'Strongly preferred by engineering teams to catch bugs before runtime and ship faster safely.' },
+        { id: 'py', name: 'Python', code: 'PY', cat: 'languages', catLabel: 'Language', level: 88, desc: 'Scripting, automation, backend APIs, data handling, and AI/ML ecosystem fluency.', why: 'Top choice for AI tooling, rapid prototyping, backend services, and technical interviews.' },
+        { id: 'java', name: 'Java', code: 'JV', cat: 'languages', catLabel: 'Language', level: 83, desc: 'Object-oriented programming, collections framework, exception handling, and structured DSA practice.', why: 'Enterprise backbone widely used in large-scale backend systems and campus placements.' },
+        { id: 'cpp', name: 'C++', code: 'C++', cat: 'languages', catLabel: 'Language', level: 85, desc: 'High-performance code, STL containers, memory concepts, and competitive problem solving.', why: 'Gold standard for algorithmic interviews, systems programming, and performance-critical apps.' },
+        { id: 'c', name: 'C', code: 'C', cat: 'languages', catLabel: 'Language', level: 80, desc: 'Pointers, manual memory management, low-level logic, and foundational computer science mechanics.', why: 'Signals strong understanding of how software actually runs close to hardware.' },
+        { id: 'sql', name: 'SQL', code: 'SQL', cat: 'languages', catLabel: 'Language', level: 82, desc: 'Relational schema design, joins, aggregations, indexing, and clean analytical querying.', why: 'Essential for virtually every backend, full-stack, and product engineering role.' },
+        { id: 'html', name: 'HTML5', code: 'H5', cat: 'languages', catLabel: 'Language', level: 96, desc: 'Semantic markup, accessibility (ARIA), SEO-ready document structure, and Canvas/SVG integration.', why: 'Clean semantic HTML guarantees accessibility, search discoverability, and robust UI architecture.' },
+        { id: 'css', name: 'CSS3', code: 'C3', cat: 'languages', catLabel: 'Language', level: 94, desc: 'Grid, Flexbox, custom properties, keyframe choreography, 3D transforms, glassmorphism, and fluid layouts.', why: 'Separates ordinary pages from unforgettable, polished, responsive web products.' },
+        { id: 'bash', name: 'Shell / Bash', code: 'SH', cat: 'languages', catLabel: 'Language', level: 74, desc: 'Command-line navigation, Git automation, build scripting, and Linux developer workflows.', why: 'Boosts developer velocity during debugging, CI/CD setup, and cloud deployments.' },
+
+        // Frontend (6)
+        { id: 'react', name: 'React', code: 'RX', cat: 'frontend', catLabel: 'Frontend', level: 88, desc: 'Hooks, reusable component architecture, client state patterns, and dynamic single-page experiences.', why: 'The most in-demand frontend library across product companies and high-growth teams.' },
+        { id: 'nextjs', name: 'Next.js', code: 'NX', cat: 'frontend', catLabel: 'Frontend', level: 80, desc: 'App Router, SSR/SSG rendering, image optimization, and seamless Vercel production workflows.', why: 'Recruiters value developers who know full-stack React frameworks ready for SEO and speed.' },
+        { id: 'tailwind', name: 'Tailwind CSS', code: 'TW', cat: 'frontend', catLabel: 'Frontend', level: 90, desc: 'Utility-first rapid UI design systems, responsive breakpoints, and custom design token themes.', why: 'Massively accelerates building consistent, maintainable UIs in modern frontend teams.' },
+        { id: 'motion', name: 'UI Animation', code: 'FX', cat: 'frontend', catLabel: 'Frontend', level: 93, desc: 'Hardware-accelerated CSS motion, scroll choreography, Canvas particle physics, and micro-interactions.', why: 'Creates immediate visual polish that differentiates standout product portfolios.' },
+        { id: 'resp', name: 'Responsive UX', code: 'UX', cat: 'frontend', catLabel: 'Frontend', level: 92, desc: 'Mobile-first fluid layouts, accessible contrast, tap-friendly controls, and clear visual hierarchy.', why: 'Most users arrive on phones; thoughtful UX boosts retention and conversion immediately.' },
+        { id: 'perf', name: 'Web Performance', code: 'CWV', cat: 'frontend', catLabel: 'Frontend', level: 84, desc: 'Core Web Vitals awareness, lightweight assets, clean reflows, and smooth 60fps animations.', why: 'Fast websites rank higher, feel premium, and directly improve business metrics.' },
+
+        // Backend & DB (5)
+        { id: 'node', name: 'Node.js', code: 'ND', cat: 'backend', catLabel: 'Backend', level: 84, desc: 'Event-driven JavaScript runtime for scalable APIs, middleware, and tooling.', why: 'Enables unified full-stack JavaScript/TypeScript delivery from UI to server.' },
+        { id: 'express', name: 'Express.js', code: 'EX', cat: 'backend', catLabel: 'Backend', level: 81, desc: 'RESTful routing, authentication middleware, request validation, and clean API structure.', why: 'Classic minimal backend framework proven across thousands of production apps.' },
+        { id: 'rest', name: 'REST APIs', code: 'API', cat: 'backend', catLabel: 'Backend', level: 86, desc: 'Resource modeling, HTTP status semantics, JSON contracts, error handling, and API testing.', why: 'Core skill for connecting frontends, mobile clients, and third-party platforms.' },
+        { id: 'postgres', name: 'PostgreSQL', code: 'PG', cat: 'backend', catLabel: 'Database', level: 78, desc: 'ACID relational modeling, indexing basics, migrations, and structured querying.', why: 'The industry-favorite open-source relational database for reliable web apps.' },
+        { id: 'mongo', name: 'MongoDB', code: 'MG', cat: 'backend', catLabel: 'Database', level: 80, desc: 'Document schemas, flexible collections, aggregation basics, and rapid MERN integration.', why: 'Widely used for fast-moving apps and flexible JSON-centric data models.' },
+
+        // Cloud & DevOps (4)
+        { id: 'git', name: 'Git & GitHub', code: 'GIT', cat: 'cloud', catLabel: 'DevOps', level: 91, desc: 'Branching strategies, pull requests, code reviews, clean commits, and collaboration.', why: 'Non-negotiable team workflow skill expected in every engineering organization.' },
+        { id: 'vercel', name: 'Vercel & CI/CD', code: 'VCL', cat: 'cloud', catLabel: 'Cloud', level: 87, desc: 'Preview deployments, production builds, environment config, and automated GitHub pipelines.', why: 'Shows you can take code from localhost to a reliable live URL.' },
+        { id: 'docker', name: 'Docker Basics', code: 'DKR', cat: 'cloud', catLabel: 'DevOps', level: 74, desc: 'Containerization concepts, Dockerfiles, and reproducible dev-to-prod environments.', why: 'Huge bonus signal for interns and juniors stepping into modern cloud engineering.' },
+        { id: 'aws', name: 'Cloud Foundations', code: 'AWS', cat: 'cloud', catLabel: 'Cloud', level: 72, desc: 'Core compute, storage, CDN delivery, DNS, and serverless deployment concepts.', why: 'Demonstrates readiness to build and debug software beyond a local laptop.' },
+
+        // AI & Modern (3)
+        { id: 'aiapi', name: 'AI / LLM APIs', code: 'AI', cat: 'ai', catLabel: 'AI & Modern', level: 86, desc: 'Integrating generative AI endpoints, streaming UX, structured outputs, and safe fallbacks.', why: 'One of the highest-impact skills recruiters actively look for in modern product builders.' },
+        { id: 'prompt', name: 'Prompt Engineering', code: 'PRM', cat: 'ai', catLabel: 'AI & Modern', level: 88, desc: 'Designing reliable instructions, evaluation checks, context framing, and tool workflows.', why: 'Multiplies engineering output and unlocks smarter AI-powered features.' },
+        { id: 'testing', name: 'QA & Debugging', code: 'QA', cat: 'ai', catLabel: 'Engineering', level: 82, desc: 'Browser DevTools profiling, edge-case checks, responsive testing, and clean error states.', why: 'Teams trust engineers who ship resilient software and catch regressions early.' },
+
+        // Core CS & DSA (2)
+        { id: 'dsa', name: 'DSA', code: 'DSA', cat: 'cs', catLabel: 'Core CS', level: 86, desc: 'Arrays, strings, hashing, trees, graphs, dynamic programming, and time/space analysis.', why: 'Directly tested in technical interviews and critical for writing efficient code.' },
+        { id: 'oop', name: 'OOP & System Basics', code: 'SYS', cat: 'cs', catLabel: 'Core CS', level: 83, desc: 'SOLID habits, modular abstractions, caching intuition, and clean client-server design.', why: 'Helps transition smoothly from small scripts to large collaborative software.' }
+      ];
+
+      const RADAR_LABELS = ['Languages', 'Frontend UI', 'Backend/DB', 'Cloud/DevOps', 'AI & Modern', 'DSA / CS'];
+      const RADAR_PRESETS = {
+        fullstack: [90, 91, 82, 81, 85, 84],
+        frontend:  [88, 96, 70, 82, 86, 79],
+        backend:   [91, 74, 88, 84, 78, 92],
+        ai:        [87, 85, 79, 80, 95, 86]
+      };
+
+      const MARQUEE_ROW_1 = ['JavaScript', 'TypeScript', 'Python', 'Java', 'C++', 'SQL', 'React', 'Next.js', 'Tailwind CSS', 'UI Animation'];
+      const MARQUEE_ROW_2 = ['Node.js', 'Express.js', 'REST APIs', 'PostgreSQL', 'MongoDB', 'Git & GitHub', 'Docker', 'Vercel CI/CD', 'AI / LLM APIs', 'DSA & Core CS'];
+
+      /* ------------------------------------------------------------------------
+         B. UTILITY HELPERS (SAFE STORAGE, CLIPBOARD, TOAST, CONFETTI)
+         ------------------------------------------------------------------------ */
+      function showToast(message) {
+        const stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        const el = document.createElement('div');
+        el.className = 'toast';
+        const dot = document.createElement('span');
+        dot.className = 'toast-dot';
+        const txt = document.createElement('span');
+        txt.textContent = message;
+        el.appendChild(dot);
+        el.appendChild(txt);
+        stack.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translate3d(0, 12px, 0)';
+          el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg || 'Copied to clipboard!'),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(successMsg || 'Copied to clipboard!');
+        } catch (err) {
+          showToast('Copy unavailable in this browser.');
+        }
+      }
+
+      function safeStoreSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) { /* ignored in sandbox */ }
+      }
+      function safeStoreGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+
+      function getAccentColors() {
+        const st = getComputedStyle(document.documentElement);
+        return [
+          st.getPropertyValue('--accent-1').trim() || '#facc15',
+          st.getPropertyValue('--accent-2').trim() || '#ffffff',
+          st.getPropertyValue('--accent-3').trim() || '#fde047'
+        ];
+      }
+
+      /* Confetti Celebration Burst */
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+      let confettiPieces = [];
+      let confettiRaf = null;
+
+      function launchConfetti(count = 80) {
+        if (!confettiCanvas || !confettiCtx) return;
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        const colors = getAccentColors().concat(['#ffffff']);
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: window.innerWidth / 2 + (Math.random() - 0.5) * 140,
+            y: window.innerHeight * 0.62,
+            vx: (Math.random() - 0.5) * 13,
+            vy: -Math.random() * 14 - 5,
+            size: Math.random() * 7 + 4,
+            rot: Math.random() * 360,
+            vr: (Math.random() - 0.5) * 14,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+        if (!confettiRaf) animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiPieces = confettiPieces.filter((p) => p.life > 0.02);
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.34;
+          p.vx *= 0.985;
+          p.rot += p.vr;
+          p.life -= 0.012;
+          confettiCtx.save();
+          confettiCtx.globalAlpha = p.life;
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rot * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.55);
+          confettiCtx.restore();
+        });
+        if (confettiPieces.length > 0) {
+          confettiRaf = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          confettiRaf = null;
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         C. PRELOADER CURTAIN
+         ------------------------------------------------------------------------ */
+      function initPreloader() {
+        const loader = document.getElementById('preloader');
+        const fill = document.getElementById('preloader-fill');
+        const meta = document.getElementById('preloader-meta');
+        if (!loader) return;
+        let pct = 0;
+        const timer = setInterval(() => {
+          pct += Math.floor(Math.random() * 18) + 12;
+          if (pct >= 100) {
+            pct = 100;
+            clearInterval(timer);
+            if (fill) fill.style.width = '100%';
+            if (meta) meta.textContent = 'Ready · 100%';
+            setTimeout(() => {
+              loader.classList.add('is-done');
+            }, 220);
+          } else {
+            if (fill) fill.style.width = pct + '%';
+            if (meta) meta.textContent = 'Initializing Portfolio · ' + pct + '%';
+          }
+        }, 70);
+      }
+
+      /* ------------------------------------------------------------------------
+         D. THEME SWITCHER & REDUCED MOTION
+         ------------------------------------------------------------------------ */
+      function initThemeControls() {
+        document.documentElement.setAttribute('data-theme', 'yellow');
+
+        const fxBtn = document.getElementById('fx-toggle');
+        if (fxBtn) {
+          fxBtn.addEventListener('click', () => {
+            const active = document.documentElement.classList.toggle('reduced-fx');
+            fxBtn.classList.toggle('is-active', active);
+            showToast(active ? 'Reduced motion enabled' : 'Full motion restored');
+          });
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         E. FULLSCREEN CONSTELLATION PARTICLE CANVAS
+         ------------------------------------------------------------------------ */
+      function initAuroraCanvas() {
+        const canvas = document.getElementById('aurora-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+        let particles = [];
+        const mouse = { x: null, y: null, radius: 0 };
+
+        function seed() {
+          const count = Math.min(72, Math.max(28, Math.floor((w * h) / 22000)));
+          particles = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.48,
+            vy: (Math.random() - 0.5) * 0.48,
+            r: Math.random() * 1.9 + 0.9
+          }));
+        }
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+          seed();
+        });
+
+        seed();
+        function frame() {
+          ctx.clearRect(0, 0, w, h);
+          const colors = getAccentColors();
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = i % 2 === 0 ? colors[0] : colors[1];
+            ctx.globalAlpha = 0.52;
+            ctx.fill();
+
+            for (let j = i + 1; j < particles.length; j++) {
+              const q = particles[j];
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 130) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = colors[0];
+                ctx.globalAlpha = (1 - d / 130) * 0.16;
+                ctx.lineWidth = 0.9;
+                ctx.stroke();
+              }
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* ------------------------------------------------------------------------
+         F. MATRIX RAIN EASTER EGG
+         ------------------------------------------------------------------------ */
+      let matrixActive = false;
+      let matrixInterval = null;
+
+      function toggleMatrix(forceState) {
+        const canvas = document.getElementById('matrix-canvas');
+        const btn = document.getElementById('matrix-toggle');
+        if (!canvas) return;
+        matrixActive = typeof forceState === 'boolean' ? forceState : !matrixActive;
+        canvas.classList.toggle('active', matrixActive);
+        if (btn) btn.classList.toggle('is-active', matrixActive);
+
+        if (matrixInterval) {
+          clearInterval(matrixInterval);
+          matrixInterval = null;
+        }
+        if (matrixActive) {
+          const ctx = canvas.getContext('2d');
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+          const fontSize = 15;
+          const cols = Math.floor(canvas.width / fontSize);
+          const drops = Array(cols).fill(1);
+          const chars = '01CP<>{}[]/*+=JS#PY';
+
+          matrixInterval = setInterval(() => {
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = getAccentColors()[2];
+            ctx.font = fontSize + 'px monospace';
+            for (let i = 0; i < drops.length; i++) {
+              const ch = chars[Math.floor(Math.random() * chars.length)];
+              ctx.fillText(ch, i * fontSize, drops[i] * fontSize);
+              if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+              drops[i]++;
+            }
+          }, 48);
+          showToast('Matrix Rain activated');
+        } else {
+          showToast('Matrix Rain paused');
+        }
+      }
+
+      /* ------------------------------------------------------------------------
+         H. TYPEWRITER HERO ROLE ROTATOR
+         ------------------------------------------------------------------------ */
+      function initTypewriter() {
+        const el = document.getElementById('typewriter-text');
+        if (!el) return;
+        const roles = [
+          'Full-Stack Developer',
+          'Creative UI Animator',
+          'DSA Problem Solver',
+          'AI-Ready Builder',
+          'Clean Code Enthusiast'
+        ];
+        let ri = 0, ci = roles[0].length, deleting = true;
+
+        function tick() {
+          const word = roles[ri];
+          if (deleting) {
+            ci--;
+            el.textContent = word.slice(0, ci);
+            if (ci === 0) {
+              deleting = false;
+              ri = (ri + 1) % roles.length;
+              setTimeout(tick, 320);
+              return;
+            }
+            setTimeout(tick, 44);
+          } else {
+            ci++;
+            el.textContent = word.slice(0, ci);
+            if (ci === word.length) {
+              deleting = true;
+              setTimeout(tick, 1800);
+              return;
+            }
+            setTimeout(tick, 74);
+          }
+        }
+        setTimeout(tick, 1700);
+      }
+
+      /* ------------------------------------------------------------------------
+         I. MARQUEE BUILDER
+         ------------------------------------------------------------------------ */
+      function initMarquee() {
+        const buildRow = (targetId, items) => {
+          const row = document.getElementById(targetId);
+          if (!row) return;
+          const dup = items.concat(items);
+          row.innerHTML = dup.map((item) =>
+            `<span class="marquee-pill"><span class="spark">✦</span>${item}</span>`
+          ).join('');
+        };
+        buildRow('marquee-row-1', MARQUEE_ROW_1);
+        buildRow('marquee-row-2', MARQUEE_ROW_2);
+      }
+
+      /* ------------------------------------------------------------------------
+         J. SCROLL SPY, PROGRESS BAR, REVEALS & COUNTERS
+         ------------------------------------------------------------------------ */
+      function initScrollFeatures() {
+        const navbar = document.getElementById('navbar');
+        const progress = document.getElementById('scroll-progress');
+        const toTopBtn = document.getElementById('to-top-btn');
+        const toTopCircle = document.getElementById('to-top-circle');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = Array.from(document.querySelectorAll('main section[id]'));
+        const circumference = 138.23;
+
+        function onScroll() {
+          const st = window.scrollY;
+          const dh = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const pct = Math.min(1, st / dh);
+          if (progress) progress.style.width = (pct * 100).toFixed(2) + '%';
+          if (navbar) navbar.classList.toggle('is-scrolled', st > 24);
+          if (toTopBtn) toTopBtn.classList.toggle('is-visible', st > 420);
+          if (toTopCircle) toTopCircle.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
+
+          let activeId = 'home';
+          sections.forEach((sec) => {
+            const top = sec.offsetTop - 160;
+            if (st >= top) activeId = sec.id;
+          });
+          navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === activeId));
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        if (toTopBtn) {
+          toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // Intersection Observer for reveals & animated numbers
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-visible');
+            entry.target.querySelectorAll('.skill-bar-fill[data-level]').forEach((bar) => {
+              bar.style.width = bar.dataset.level + '%';
+            });
+            entry.target.querySelectorAll('.stat-num[data-count]').forEach(animateCounter);
+            revealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.14 });
+
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      }
+
+      function animateCounter(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        const target = Number(el.dataset.count) || 0;
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      /* ------------------------------------------------------------------------
+         K. SKILLS GRID, FILTER, SEARCH & DETAIL MODAL
+         ------------------------------------------------------------------------ */
+      let activeSkillFilter = 'all';
+      let activeSkillQuery = '';
+
+      function renderSkills() {
+        const grid = document.getElementById('skills-grid');
+        if (!grid) return;
+        const q = activeSkillQuery.trim().toLowerCase();
+        const filtered = SKILLS_DATA.filter((s) => {
+          const matchCat = activeSkillFilter === 'all' || s.cat === activeSkillFilter;
+          const matchQ = !q || s.name.toLowerCase().includes(q) || s.catLabel.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="skills-empty">No skills matched "<strong>${escapeHtml(q)}</strong>". Try clearing the filter.</div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map((s) => `
+          <button type="button" class="glass-card skill-card" data-skill-id="${s.id}">
+            <div class="skill-card-head">
+              <span class="skill-icon">${s.code}</span>
+              <span class="skill-tag">${s.catLabel}</span>
+            </div>
+            <div class="skill-name">${s.name}</div>
+            <div>
+              <div class="skill-meta"><span>Focus</span><span>${s.level}%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="width:${s.level}%"></div></div>
+            </div>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.skill-card').forEach((card) => {
+          card.addEventListener('click', () => openSkillModal(card.dataset.skillId));
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[c]);
+      }
+
+      function openSkillModal(id) {
+        const s = SKILLS_DATA.find((x) => x.id === id);
+        const modal = document.getElementById('skill-modal');
+        if (!s || !modal) return;
+        document.getElementById('skill-modal-cat').textContent = s.catLabel.toUpperCase();
+        document.getElementById('skill-modal-title').textContent = s.name;
+        document.getElementById('skill-modal-desc').textContent = s.desc;
+        document.getElementById('skill-modal-why').textContent = s.why;
+        document.getElementById('skill-modal-level').textContent = s.level + '%';
+        document.getElementById('skill-modal-bar').style.width = s.level + '%';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeSkillModal() {
+        const modal = document.getElementById('skill-modal');
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      function initSkillsUI() {
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeSkillFilter = btn.dataset.filter;
+            document.querySelectorAll('.filter-tab').forEach((b) => b.classList.toggle('is-active', b === btn));
+            renderSkills();
+          });
+        });
+        const search = document.getElementById('skill-search-input');
+        if (search) {
+          search.addEventListener('input', (e) => {
+            activeSkillQuery = e.target.value;
+            renderSkills();
+          });
+        }
+        document.getElementById('skill-modal-close')?.addEventListener('click', closeSkillModal);
+        document.getElementById('skill-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'skill-modal') closeSkillModal();
+        });
+        renderSkills();
+      }
+
+      /* ------------------------------------------------------------------------
+         L. CAPABILITY RADAR CANVAS CHART
+         ------------------------------------------------------------------------ */
+      let currentRadarPreset = 'fullstack';
+
+      function drawRadar(presetKey) {
+        const canvas = document.getElementById('radar-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const values = RADAR_PRESETS[presetKey] || RADAR_PRESETS.fullstack;
+        const colors = getAccentColors();
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const maxR = Math.min(w, h) * 0.34;
+        const n = RADAR_LABELS.length;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Web rings
+        for (let ring = 1; ring <= 4; ring++) {
+          const r = (maxR * ring) / 4;
+          ctx.beginPath();
+          for (let i = 0; i < n; i++) {
+            const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+            const x = cx + Math.cos(ang) * r;
+            const y = cy + Math.sin(ang) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Spokes & labels
+        ctx.font = '600 11px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const x = cx + Math.cos(ang) * maxR;
+          const y = cy + Math.sin(ang) * maxR;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(x, y);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+          ctx.stroke();
+
+          const lx = cx + Math.cos(ang) * (maxR + 30);
+          const ly = cy + Math.sin(ang) * (maxR + 24);
+          ctx.fillStyle = '#e5e5ea';
+          ctx.fillText(RADAR_LABELS[i], lx, ly);
+        }
+
+        // Filled data polygon
+        ctx.beginPath();
+        values.forEach((v, i) => {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const r = (maxR * v) / 100;
+          const x = cx + Math.cos(ang) * r;
+          const y = cy + Math.sin(ang) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = colors[0] + '33';
+        ctx.fill();
+        ctx.strokeStyle = colors[0];
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        // Vertex nodes
+        values.forEach((v, i) => {
+          const ang = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const r = (maxR * v) / 100;
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 4, 0, Math.PI * 2);
+          ctx.fillStyle = colors[2];
+          ctx.fill();
+        });
+      }
+
+      function initRadarPresets() {
+        drawRadar(currentRadarPreset);
+        document.querySelectorAll('.radar-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            currentRadarPreset = btn.dataset.preset;
+            document.querySelectorAll('.radar-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+            drawRadar(currentRadarPreset);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         M. INTERACTIVE DEVELOPER TERMINAL
+         ------------------------------------------------------------------------ */
+      function initTerminal() {
+        const body = document.getElementById('terminal-body');
+        const form = document.getElementById('terminal-form');
+        const input = document.getElementById('terminal-input');
+        const clearBtn = document.getElementById('term-clear-btn');
+        if (!body || !form || !input) return;
+
+        const history = [];
+        let histIdx = -1;
+
+        function print(text, cls = 'out') {
+          const line = document.createElement('div');
+          line.className = 'term-line ' + cls;
+          line.textContent = text;
+          body.appendChild(line);
+          body.scrollTop = body.scrollHeight;
+        }
+
+        function run(raw) {
+          const cmd = raw.trim().toLowerCase();
+          if (!cmd) return;
+          history.unshift(raw.trim());
+          histIdx = -1;
+          print('$ ' + raw.trim(), 'cmd');
+
+          if (cmd === 'help') {
+            print('Available commands:', 'accent');
+            print('  whoami     → About Charming Patel');
+            print('  skills     → Key languages & recruiter stack');
+            print('  project    → Featured schooling website');
+            print('  socials    → App names & quick actions');
+            print('  theme <c>  → yellow | cyan | emerald | rose');
+            print('  matrix     → Toggle Matrix Rain canvas');
+            print('  confetti   → Launch celebration burst');
+            print('  clear      → Clear terminal output');
+          } else if (cmd === 'whoami') {
+            print('Charming Patel — Creative Full-Stack Developer & Problem Solver.', 'accent');
+            print('Focus: Motion-rich UIs, modern full-stack web apps, and DSA.');
+          } else if (cmd === 'skills') {
+            print('Languages: JS, TS, Python, Java, C++, C, SQL, HTML5, CSS3, Bash', 'accent');
+            print('Modern Stack: React, Next.js, Node.js, Tailwind, REST, Postgres, MongoDB, Docker, Git, Vercel, AI APIs, DSA.');
+          } else if (cmd === 'project') {
+            print('Featured Project: Takshshila Primary School Website', 'accent');
+            print('Hosted live on Vercel → Scrolling to Projects...');
+            document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+          } else if (cmd === 'socials') {
+            print('Connected platforms: Gmail, GitHub, LinkedIn, GeeksforGeeks, Instagram, X', 'accent');
+            print('Scroll to Connect section to open profiles with one click.');
+          } else if (cmd.startsWith('theme ')) {
+            const name = cmd.split(' ')[1];
+            if (['yellow', 'cyan', 'emerald', 'amber', 'rose'].includes(name)) {
+              applyTheme(name);
+              print('Applied theme: ' + name, 'accent');
+            } else {
+              print('Unknown theme. Try: yellow, cyan, emerald, rose', 'warn');
+            }
+          } else if (cmd === 'matrix') {
+            toggleMatrix();
+            print('Matrix Rain toggled.', 'accent');
+          } else if (cmd === 'confetti') {
+            launchConfetti(90);
+            print('Boom! Celebratory burst launched.', 'accent');
+          } else if (cmd === 'clear') {
+            body.innerHTML = '';
+          } else {
+            print(`Command not found: "${cmd}". Type "help" for options.`, 'warn');
+          }
+        }
+
+        print('Welcome to CharmingOS v2.7 — Interactive Portfolio Shell', 'accent');
+        print('Type "help" or click any shortcut chip below.');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          run(input.value);
+          input.value = '';
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowUp' && history.length) {
+            histIdx = Math.min(history.length - 1, histIdx + 1);
+            input.value = history[histIdx];
+          } else if (e.key === 'ArrowDown') {
+            histIdx = Math.max(-1, histIdx - 1);
+            input.value = histIdx === -1 ? '' : history[histIdx];
+          }
+        });
+
+        document.querySelectorAll('.term-chip[data-cmd]').forEach((chip) => {
+          chip.addEventListener('click', () => run(chip.dataset.cmd));
+        });
+        clearBtn?.addEventListener('click', () => { body.innerHTML = ''; });
+      }
+
+      /* ------------------------------------------------------------------------
+         N. PROJECT DEVICE SWITCHER & COPY BUTTON
+         ------------------------------------------------------------------------ */
+      function initProjectShowcase() {
+        const frame = document.getElementById('browser-frame');
+        document.querySelectorAll('.device-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const view = btn.dataset.view;
+            document.querySelectorAll('.device-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+            if (frame) {
+              frame.classList.remove('view-tablet', 'view-mobile');
+              if (view === 'tablet') frame.classList.add('view-tablet');
+              if (view === 'mobile') frame.classList.add('view-mobile');
+            }
+          });
+        });
+
+        document.getElementById('copy-project-link-btn')?.addEventListener('click', () => {
+          copyText(PROJECT_URL, 'Project link copied!');
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         P. CONNECT FORM & COPY GMAIL
+         ------------------------------------------------------------------------ */
+      function initConnect() {
+        document.getElementById('copy-gmail-btn')?.addEventListener('click', () => {
+          copyText(EMAIL_RAW, 'Gmail address copied!');
+          launchConfetti(35);
+        });
+
+        let activeTopic = 'Hiring / Role';
+        document.querySelectorAll('.topic-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTopic = btn.dataset.topic;
+            document.querySelectorAll('.topic-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          });
+        });
+
+        const msgEl = document.getElementById('contact-msg');
+        const msgCount = document.getElementById('msg-count');
+        msgEl?.addEventListener('input', () => {
+          if (msgCount) msgCount.textContent = `${msgEl.value.length} / 400`;
+        });
+
+        document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name')?.value.trim();
+          const msg = msgEl?.value.trim();
+          if (!name || !msg) {
+            showToast('Please enter your name and message.');
+            return;
+          }
+          const subject = encodeURIComponent(`[Portfolio · ${activeTopic}] Hello from ${name}`);
+          const body = encodeURIComponent(`Hi Charming,\n\n${msg}\n\n— ${name}`);
+          const mailtoUrl = `mailto:${EMAIL_RAW}?subject=${subject}&body=${body}`;
+          launchConfetti(70);
+          showToast('Opening your email draft...');
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         Q. COMMAND PALETTE (CTRL/CMD + K) & MOBILE DRAWER
+         ------------------------------------------------------------------------ */
+      function initEscapeClose() {
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeSkillModal();
+        });
+      }
+
+      function initMobileDrawer() {
+        const drawer = document.getElementById('mobile-drawer');
+        if (!drawer) return;
+        const close = () => {
+          drawer.classList.remove('is-open');
+          drawer.setAttribute('aria-hidden', 'true');
+        };
+        document.getElementById('mobile-menu-open')?.addEventListener('click', () => {
+          drawer.classList.add('is-open');
+          drawer.setAttribute('aria-hidden', 'false');
+        });
+        document.getElementById('mobile-menu-close')?.addEventListener('click', close);
+        drawer.querySelectorAll('[data-drawer-link]').forEach((a) => a.addEventListener('click', close));
+      }
+
+      /* ------------------------------------------------------------------------
+         R. BOOTSTRAP
+         ------------------------------------------------------------------------ */
+      document.addEventListener('DOMContentLoaded', () => {
+        initPreloader();
+        initThemeControls();
+        initAuroraCanvas();
+        initTypewriter();
+        initMarquee();
+        initScrollFeatures();
+        initSkillsUI();
+        initRadarPresets();
+        initTerminal();
+        initProjectShowcase();
+        initConnect();
+        initEscapeClose();
+        initMobileDrawer();
+        document.getElementById('matrix-toggle')?.addEventListener('click', () => toggleMatrix());
+      });
+    })();
+  </script>
 </body>
 </html>
